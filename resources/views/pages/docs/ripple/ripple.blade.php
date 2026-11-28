@@ -47,84 +47,106 @@
     </p>
 
     <ul class="list-disc ms-6">
-        <li>.ripple</li>
-        <li>.ripple-before</li>
-        <li>.ripple-after</li>
-        <li>.ripple--active</li>
+        <li><code class="text-xs">.ripple</code></li>
+        <li><code class="text-xs">.ripple-before</code></li>
+        <li><code class="text-xs">.ripple-after</code></li>
+        <li><code class="text-xs">.ripple--active</code></li>
     </ul>
 
-    {{-- <x-markdown theme="aurora-x">
-        This package has been developed for [bellisUI](https://bellis-ui.com/docs/ripple) but it can be used
-        standalone
-        as it is just an alpinejs plugin.
+    <c-h2 title="Install" />
 
-        ## Install
+    <c-h3 title="With a CDN" />
 
-        ### With a CDN
+    <x-code-only language="html">
+        @verbatim
+            <script defer src="https://unpkg.com/alpinejs-ripple@latest/dist/ripple.min.js"></script>
+            <link rel="stylesheet" href="https://unpkg.com/alpinejs-ripple@latest/dist/ripple.css">
+            <!-- Make sure alpinejs is loaded after the plugin -->
+            <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+        @endverbatim
+    </x-code-only>
 
-        ```html
-        <script defer src="https://unpkg.com/alpinejs-ripple@latest/dist/ripple.min.js"></script>
-        <link rel="stylesheet" href="https://unpkg.com/alpinejs-ripple@latest/dist/ripple.css">
+    <c-h3 title="With a Package Manager" subtitle="Choose whatever package manager you use." />
 
-        <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-        ```
+    <x-code-only language="shell">
+        @verbatim
+            npm install alpinejs-ripple
+            # or
+            yarn add alpinejs-ripple
+            # or
+            pnpm add alpinejs-ripple
+        @endverbatim
+    </x-code-only>
 
-        ### With a Package Manager
+    <p class="text-sm text-base-content/65">
+        Then load the Alpine plugin in your main javascript file. Make sure are manually bundling Livewire and Alpine as
+        described
+        <a href="https://livewire.laravel.com/docs/4.x/installation#manually-bundling-livewire-and-alpine"
+            target="_blank" class="link hover:text-base-content">
+            in the docs
+        </a>.
+    </p>
 
-        Choose whatever package manager you use.
+    <x-code-only language="js">
+        @verbatim
+            import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
-        ```shell
-        npm install alpinejs-ripple
+            // --- from here
+            import Ripple from 'alpinejs-ripple'
+            import 'alpinejs-ripple/dist/ripple.css' // Optional css import via js
 
-        yarn add alpinejs-ripple
+            Alpine.plugin(Ripple)
+            // --- to here
 
-        pnpm add alpinejs-ripple
-        ```
+            Livewire.start();
+        @endverbatim
+    </x-code-only>
 
-        Then load the Alpine plugin in your main javascript file.
-
-        ```js
-        import Alpine from 'alpinejs'
-        import Ripple from 'alpinejs-ripple'
-        import 'alpinejs-ripple/dist/ripple.css' // Optional css import via js
-
-        Alpine.plugin(Ripple)
-
-        Alpine.start()
-        ```
-
+    <p class="text-sm text-base-content/65">
         You can also import the css separately. This is NOT NEEDED if you already imported it via cdn or javascript.
+    </p>
 
-        ```css
-        @import 'alpinejs-ripple/dist/ripple.css';
-        ```
+    <x-code-only language="css">
+        @verbatim
+            @import 'alpinejs-ripple/dist/ripple.css';
+        @endverbatim
+    </x-code-only>
 
-        ## Examples
+    <c-h2 title="Examples" />
 
-        You can find a full example in the [index.html](./index.html) file.
+    <c-h3 title="Default usage"
+        subtitle="We are using sensible defaults that look good out of the box. Try clicking the button." />
 
-        <p align="center">
-            <img alt="A default example of the ripple effect on a button click." src="./media/preview.gif"
-                height="128" title="Default example">
-        </p>
+    <x-code language="blade">
+        @verbatim
+            <c-button label="Default" x-ripple />
+        @endverbatim
+    </x-code>
 
-        ### Default usage
 
-        We are using sensible defaults that look good out of the box.
+    <c-h3 title="Custom duration" subtitle="You can customize the duration in seconds or milliseconds." />
 
-        ```html
-        <button x-ripple></button>
-        ```
+    <x-code language="blade">
+        @verbatim
+            <c-button label="2 Seconds" x-ripple.duration.2s />
+            <c-button label="1.5 Seconds" x-ripple.duration.1_5s />
+            <c-button label="250 Milliseconds" x-ripple.duration.250ms />
+        @endverbatim
+    </x-code>
 
-        ### Custom duration
+    <c-h3 title="Custom radius" subtitle="You can customize the border radius in px, rem or %." />
 
-        You can customize the duration in seconds or milliseconds.
+    <x-code language="blade">
+        @verbatim
+            <c-button label="0 Pixel" x-ripple.radius.0px />
+            <c-button label="3 Rem" x-ripple.radius.3rem />
+            <c-button label="25 Percent" x-ripple.radius.25% />
+        @endverbatim
+    </x-code>
 
-        ```html
-        <button x-ripple.duration.2s>2 Seconds</button>
-        <button x-ripple.duration.1_5s>1.5 Seconds</button>
-        <button x-ripple.duration.250ms>250 Milliseconds</button>
-        ```
+    {{-- <x-markdown theme="aurora-x">
+
+
 
         ### Custom radius
 
