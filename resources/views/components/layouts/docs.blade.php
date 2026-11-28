@@ -12,6 +12,13 @@
                     ['label' => 'Contributing', 'link' => '/docs/contributing', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
                 ],
             ],
+            'extras' => [
+                'title' => 'Extras',
+                'icon' => 'puzzle',
+                'items' => [
+                    ['label' => 'Ripple effect', 'link' => '/docs/ripple'],
+                ],
+            ],
         ];
     @endphp
     {{-- blade-formatter-enable --}}

@@ -14,6 +14,9 @@ Route::group(['prefix' => 'docs'], function () {
     Route::livewire('/themes', 'pages::docs.themes');
     Route::livewire('/config', 'pages::docs.config');
     Route::livewire('/contributing', 'pages::docs.contributing');
+
+    // Extras
+    Route::livewire('/ripple', 'pages::docs.ripple');
 });
 
 #region /components
