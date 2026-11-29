@@ -117,7 +117,7 @@
     <c-h3 title="Default usage"
         subtitle="We are using sensible defaults that look good out of the box. Try clicking the button." />
 
-    <x-code language="blade">
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
         @verbatim
             <c-button label="Default" x-ripple />
         @endverbatim
@@ -126,7 +126,7 @@
 
     <c-h3 title="Custom duration" subtitle="You can customize the duration in seconds or milliseconds." />
 
-    <x-code language="blade">
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
         @verbatim
             <c-button label="2 Seconds" x-ripple.duration.2s />
             <c-button label="1.5 Seconds" x-ripple.duration.1_5s />
@@ -136,7 +136,7 @@
 
     <c-h3 title="Custom radius" subtitle="You can customize the border radius in px, rem or %." />
 
-    <x-code language="blade">
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
         @verbatim
             <c-button label="0 Pixel" x-ripple.radius.0px />
             <c-button label="3 Rem" x-ripple.radius.3rem />
@@ -144,115 +144,160 @@
         @endverbatim
     </x-code>
 
-    {{-- <x-markdown theme="aurora-x">
+    <c-h3 title="Custom color" subtitle="You can customize the color with builtin colors, hex or variables." />
 
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
+        @verbatim
+            <c-button label="Builtin color" x-ripple.color.red />
+            <c-button label="Short hex" x-ripple.color._f00 />
+            <c-button label="Long hex" x-ripple.color._ff0000 />
+            <c-button label="Variable" x-ripple.color.--color-error />
+        @endverbatim
+    </x-code>
 
+    <c-h3 title="Custom opacity" subtitle="You can customize the opacity." />
 
-        ### Custom radius
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
+        @verbatim
+            <c-button label="Invisible" x-ripple.opacity.0 />
+            <c-button label="50% Visible" x-ripple.opacity.0_5 />
+            <c-button label="100% Visible" x-ripple.opacity.1 />
+        @endverbatim
+    </x-code>
 
-        You can customize the border radius in px, rem or %.
+    <c-h3 title="Custom animation timing" subtitle="You can customize the animation timing function." />
 
-        ```html
-        <button x-ripple.radius.0px>0 Pixel</button>
-        <button x-ripple.radius.3rem>3 Rem</button>
-        <button x-ripple.radius.25%>25 Percent</button>
-        ```
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
+        @verbatim
+            <c-button label="ease" x-ripple.timing.ease />
+            <c-button label="ease-in" x-ripple.timing.ease-in />
+            <c-button label="ease-out" x-ripple.timing.ease-out />
+            <c-button label="ease-in-out" x-ripple.timing.ease-in-out />
+            <c-button label="linear" x-ripple.timing.linear />
+        @endverbatim
+    </x-code>
 
-        ### Custom color
+    <c-h3 title="Using ::before instead of ::after"
+        subtitle="By default the ripple is placed in the ::after pseudo-element. If that is already used by your element you can switch to ::before instead." />
 
-        You can customize the color with builtin colors, hex or variables.
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
+        @verbatim
+            <c-button label="Before" x-ripple.before />
+        @endverbatim
+    </x-code>
 
-        ```html
-        <button x-ripple.color.red>Builtin color</button>
-        <button x-ripple.color.#f00>Short hex</button>
-        <button x-ripple.color.#ff0000>Long hex</button>
-        <button x-ripple.color.--some-color>Variable</button>
-        ```
+    <c-h3 title="Customizing via css variables"
+        subtitle="All modifiers can also be set via css by setting the respective variable. This allows you to set global defaults or regional ones." />
 
-        ### Custom opacity
-
-        You can customize the opacity.
-
-        ```html
-        <button x-ripple.opacity.0>Invisible</button>
-        <button x-ripple.opacity.0_5>50% Visible</button>
-        <button x-ripple.opacity.1>100% Visible</button>
-        ```
-
-        ### Custom animation timing
-
-        You can customize the animation timing function.
-
-        ```html
-        <button x-ripple.timing.ease>ease</button>
-        <button x-ripple.timing.ease-in>ease-in</button>
-        <button x-ripple.timing.ease-out>ease-out</button>
-        <button x-ripple.timing.ease-in-out>ease-in-out</button>
-        <button x-ripple.timing.linear>linear</button>
-        ```
-
-        ### Using ::before instead of ::after
-
-        By default the ripple is placed in the ::after pseudo-element. If that is already used by your element you
-        can
-        switch to ::before instead.
-
-        ```html
-        <button x-ripple.before>ease</button>
-        ```
-
-
-        ### Customizing via css variables
-
-        All modifiers can also be set via css by setting the respective variable. This allows you to set global
-        defaults
-        or regional ones.
-
+    <p class="text-sm text-base-content/65">
         Global default:
-        ```css
-        * {
-        --ripple-duration: 2s;
-        --ripple-radius: 100px;
-        --ripple-color: red;
-        --ripple-timing: linear;
-        --ripple-opacity: 1;
-        }
-        ```
+    </p>
 
+    <x-code-only language="css" render-class="flex flex-wrap gap-2">
+        @verbatim
+            * {
+            --ripple-duration: 2s;
+            --ripple-radius: 100px;
+            --ripple-color: red;
+            --ripple-timing: linear;
+            --ripple-opacity: 1;
+            }
+        @endverbatim
+    </x-code-only>
+
+    <div
+        style="--ripple-duration: 2s;
+            --ripple-radius: 100px;
+            --ripple-color: red;
+            --ripple-timing: linear;
+            --ripple-opacity: 1;">
+        <x-code language="blade" render-class="flex flex-wrap gap-2">
+            @verbatim
+                <c-button label="Global" x-ripple />
+            @endverbatim
+        </x-code>
+    </div>
+
+    <p class="text-sm text-base-content/65">
         Regional default:
-        ```html
-        <div
-            style="
-    --ripple-duration: 2s; --ripple-radius: 100px; --ripple-color: red; 
-    --ripple-timing: linear; --ripple-opacity: 1;">
-            ...
-            <button x-ripple>Some buton</button>
-            ...
-        </div>
-        ```
+    </p>
 
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
+        {{-- blade-formatter-disable --}}
+        @verbatim
+            <div style="
+            --ripple-duration: 3s;
+            --ripple-radius: 0;
+            --ripple-color: blue;
+            --ripple-timing: ease-out;
+            --ripple-opacity: 0.75;">
+                <c-button label="Regional" x-ripple />
+            </div>
+        @endverbatim
+        {{-- blade-formatter-enable --}}
+    </x-code>
+
+    <p class="text-sm text-base-content/65">
         Local:
-        ```html
-        <button x-ripple
-            style="
-    --ripple-duration: 2s; --ripple-radius: 100px; --ripple-color: red; 
-    --ripple-timing: linear; --ripple-opacity: 1;">
-            Some buton
-        </button>
-        ```
+    </p>
 
-        ## Contributing
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
+        {{-- blade-formatter-disable --}}
+        @verbatim
+            <c-button label="Local" x-ripple style="
+                --ripple-duration: 500ms;
+                --ripple-radius: 25%;
+                --ripple-color: green;
+                --ripple-timing: ease-in;
+                --ripple-opacity: 0.25;" 
+            />
+        @endverbatim
+        {{-- blade-formatter-enable --}}
+    </x-code>
 
-        1. Clone the repository.
-        2. Run `npm install`.
-        3. Make whatever changes you want.
-        4. Run `npm run build` to build your changed files.
-        5. Either use the build files directly or use something like
-        [vercel/serve](https://www.npmjs.com/package/serve)
-        to locally test your changes.
+    <c-h3 title="Button colors"
+        subtitle="Here is an example of what the default ripple effect looks like on all button colors." />
 
-        ## License
+    <x-code language="blade" render-class="flex flex-wrap gap-2">
+        @verbatim
+            <c-button label="Neutral" class="btn-neutral" x-ripple />
+            <c-button label="Primary" class="btn-primary" x-ripple />
+            <c-button label="Secondary" class="btn-secondary" x-ripple />
+            <c-button label="Accent" class="btn-accent" x-ripple />
+            <c-button label="Info" class="btn-info" x-ripple />
+            <c-button label="Success" class="btn-success" x-ripple />
+            <c-button label="Warning" class="btn-warning" x-ripple />
+            <c-button label="Error" class="btn-error" x-ripple />
 
-        MIT
-    </x-markdown> --}}
+            <c-divider class="my-3" label="Soft colors" x-ripple />
+
+            <c-button label="Neutral" class="btn-neutral btn-soft" x-ripple />
+            <c-button label="Primary" class="btn-primary btn-soft" x-ripple />
+            <c-button label="Secondary" class="btn-secondary btn-soft" x-ripple />
+            <c-button label="Accent" class="btn-accent btn-soft" x-ripple />
+            <c-button label="Info" class="btn-info btn-soft" x-ripple />
+            <c-button label="Success" class="btn-success btn-soft" x-ripple />
+            <c-button label="Warning" class="btn-warning btn-soft" x-ripple />
+            <c-button label="Error" class="btn-error btn-soft" x-ripple />
+        @endverbatim
+    </x-code>
+
+    <c-h3 title="Ripple effect on any element"
+        subtitle="You are not limited to adding a ripple effect on buttons. You can actually add it on any element." />
+
+    <x-code language="blade" render-class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+        @verbatim
+            <c-card title="A card" subtitle="There is a ripple effect on the whole card" class="bg-base-200" shadow
+                x-ripple />
+
+            <div class="p-2 bg-base-200 rounded-box" x-ripple>
+                A random div that has a ripple.
+            </div>
+
+            <label class="h-fit my-auto bg-base-200 p-2 rounded-box" x-ripple>
+                <c-toggle label="Toggle" wire:model="value" description="This toggle is wrapped in a ripple label." />
+            </label>
+
+        @endverbatim
+    </x-code>
 </div>
