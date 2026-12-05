@@ -14,16 +14,14 @@ class Footer extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <c-divider class="my-6" />
+            <c-divider class="mb-6" />
             <div class="text-center text-sm text-base-content/70 pb-40">
                 Made with
                 <c-icon name="heart-handshake" class="text-accent w-4 h-4" />
                 by 
-                <a href="https://feichtinger.dev" target="_blank"
-                    class="link hover:text-base-content">Rea Feichtinger</a>
+                <c-link link="https://feichtinger.dev" label="Rea Feichtinger" class="hover:text-base-content" external />
                 and
-                <a href="https://github.com/reafeichtinger/bellis-ui" target="_blank"
-                    class="link hover:text-base-content">contributors</a>.
+                <c-link link="https://github.com/reafeichtinger/bellis-ui/graphs/contributors" label="contributors" class="hover:text-base-content -me-0.5" external />.
             </div>
         BLADE;
     }

@@ -2,14 +2,10 @@
     <x-heading title="ThemeToggle" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/docs/themes/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/docs/themes/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/theme-toggle/theme-toggle.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/theme-toggle/theme-toggle.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -74,7 +70,7 @@
             First, you need to set this additional themes at
             <p class="inline text-xs"><code>app.css</code></p>
             as described on
-            <a href="https://daisyui.com/docs/themes" target="_blank" class="link">daisyUI docs</a>.
+            <c-link link="https://daisyui.com/docs/themes" label="daisyUI docs" external />.
             You can pass the names of the themes to the component to toggle between them.
         </c-slot:subtitle>
     </x-heading>

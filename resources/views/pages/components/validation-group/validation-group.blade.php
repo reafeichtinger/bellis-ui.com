@@ -2,9 +2,8 @@
     <x-heading title="Validation group" level="h1">
         <c-slot:end>
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/validation-group/validation-group.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/validation-group/validation-group.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -12,7 +11,7 @@
 
     <c-alert icon="badge-info" class="alert-info">
         If you need single field validation instead, check out the validation section of the
-        <a href="/components/input#validation" wire:navigate class="link">Input</a>
+        <c-link link="/components/input#validation" label="Input" />
         component.
     </c-alert>
 

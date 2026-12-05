@@ -2,9 +2,8 @@
     <x-heading title="Resizable" level="h1">
         <c-slot:end>
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/resizable/resizable.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/resizable/resizable.blade.php" />
         </c-slot:end>
     </x-heading>
 

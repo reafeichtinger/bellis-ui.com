@@ -2,14 +2,10 @@
     <x-heading title="Input file" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/input/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/input/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/input-file/input-file.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/input-file/input-file.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -17,7 +13,7 @@
 
     <c-alert icon="badge-info" class="alert-info">
         For more information about available options check the
-        <a href="/components/input" wire:navigate class="link">Input</a>
+        <c-link link="/components/input" label="Input" />
         component.
     </c-alert>
 
@@ -26,7 +22,7 @@
         <x-slot:subtitle>
             This component is powered by Livewire`s file upload, including all features like file size and type
             validation. Please, first check
-            <a href="https://livewire.laravel.com/docs/4.x/uploads" class="link" target="_blank">Livewire docs</a>
+            <c-link link="https://livewire.laravel.com/docs/4.x/uploads" label="Livewire docs" external />
             to proper setup file uploads before using this component. To use file upload you have to add:
             <x-code-only language="php" class="mt-6">
                 use Livewire\WithFileUploads;

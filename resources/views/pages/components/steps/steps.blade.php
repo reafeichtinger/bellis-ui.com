@@ -2,14 +2,10 @@
     <x-heading title="Steps" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/steps/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/steps/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/steps/steps.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/steps/steps.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -21,7 +17,7 @@
 
     <c-alert icon="badge-info" class="alert-info">
         For vertical steps check out the
-        <a href="/components/timeline" wire:navigate class="link">Timeline</a>
+        <c-link link="/components/timeline" label="Timeline" />
         component.
     </c-alert>
 

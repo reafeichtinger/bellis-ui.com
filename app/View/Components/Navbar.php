@@ -14,7 +14,7 @@ class Navbar extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            <c-navbar class="max-w-screen-2xl mx-auto bg-base-100 border-base-content/15 border-b-(length:--border)" sticky wire:transition.navigate="navbar">
+            <c-navbar class="max-w-screen-2xl mx-auto bg-white/75 dark:bg-base-100/80 backdrop-blur-md border-base-content/15 border-b-(length:--border)" wire:transition.navigate="navbar">
                 <c-slot name="start">
                     <x-brand />
                 </c-slot>
@@ -52,12 +52,6 @@ class Navbar extends Component
                     </c-menu>
                 </c-slot>
             </c-navbar>
-            {{-- Alert --}}
-            <div class="max-w-screen-2xl mx-auto py-2 px-6" wire:transition.navigate="alert">
-                <c-alert title="This project is currently in development and the package has not yet been released." 
-                    icon="megaphone"
-                    class="alert-error alert-soft" />
-            </div>
         BLADE;
     }
 }

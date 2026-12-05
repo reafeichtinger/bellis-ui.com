@@ -2,24 +2,18 @@
     <x-heading title="Table" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/table/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/table/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/table/table.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/table/table.blade.php" />
         </c-slot:end>
     </x-heading>
 
-    <x-component-api :class-name="Bellis\View\Components\Bellis\Table::class" />
+    {{-- <x-component-api :class-name="Bellis\View\Components\Bellis\Table::class" /> --}}
 
-    {{-- Content --}}
-    <x-heading title="Content" />
-    <x-code language="blade">
-        @verbatim
-            TODO: This page is currently being worked at.
-        @endverbatim
-    </x-code>
+    {{-- TODO: Documentation --}}
+    <div class="flex flex-col items-center mt-6 animate-pulse">
+        <c-icon name="mound-shovel" class="h-24 w-24" />
+        <p class="text-xl font-bold">Coming soon...</p>
+    </div>
 </div>

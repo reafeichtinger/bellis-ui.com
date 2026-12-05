@@ -2,14 +2,10 @@
     <x-heading title="Card" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/card/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/card/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/card/card.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/card/card.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -17,8 +13,7 @@
 
     {{-- Content --}}
     <x-heading title="Content" />
-    <x-code language="blade"
-        render-class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-base-300 p-4 -m-2 -mt-5 rounded-box">
+    <x-code language="blade" render-class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-base-300 p-4 -m-2 -mt-5 rounded-box">
         @verbatim
             <c-card title="Your title" subtitle="This is the subtitle" shadow separator>
                 I have title, subtitle, shadow and separator.

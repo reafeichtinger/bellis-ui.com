@@ -5,7 +5,4 @@ use Livewire\Component;
 
 new
 #[Layout('layouts.components')]
-class extends Component
-{
-    //
-};
+class extends Component {};

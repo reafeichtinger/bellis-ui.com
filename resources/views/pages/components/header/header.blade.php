@@ -1,9 +1,8 @@
 <div class="doc">
     <x-heading title="Header" level="h1">
         <c-slot:end>
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/header/header.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/header/header.blade.php" />
         </c-slot:end>
     </x-heading>
 

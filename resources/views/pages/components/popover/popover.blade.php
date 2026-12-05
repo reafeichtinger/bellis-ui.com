@@ -2,9 +2,8 @@
     <x-heading title="Popover" level="h1">
         <c-slot:end>
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/popover/popover.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/popover/popover.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -12,7 +11,7 @@
 
     <c-alert icon="badge-info" class="alert-info">
         This component is built with the AlpineJS
-        <a href="https://alpinejs.dev/plugins/anchor" target="_blank" class="link">Anchor Plugin</a>.
+        <c-link link="https://alpinejs.dev/plugins/anchor" label="Anchor Plugin" external />.
         This plugin ships with Livewire so you should be good to go.
     </c-alert>
 
@@ -103,7 +102,7 @@
         <x-slot:subtitle>
             <p>
                 You can even add custom transitions via AlpineJS
-                <a href="https://alpinejs.dev/directives/transition" target="_blank" class="link">x-transition</a>
+                <c-link link="https://alpinejs.dev/directives/transition" label="x-transition" external />
                 directive.
             </p>
         </x-slot:subtitle>

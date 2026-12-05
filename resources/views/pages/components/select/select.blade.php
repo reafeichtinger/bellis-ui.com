@@ -2,14 +2,10 @@
     <x-heading title="Select" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/select/" class="btn-ghost btn-circle"
-                tooltip="View daisyUI docs" external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/select/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/select/select.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/select/select.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -35,12 +31,14 @@
     </x-code>
 
     {{-- State, native look and dropdown height --}}
-    <x-heading title="State, native look and dropdown height" />
+    <x-heading title="State, native look and dropdown height"
+        subtitle="By default the style is native on mobile devices. After the `lg` breakpoint it uses base-select styling." />
     <x-code language="blade" render-class="p-4 grid lg:grid-cols-2 gap-4">
         @verbatim
             <c-select label="Disabled" icon="map-pin" wire:model="poison" :options="$this->poisons" disabled />
             <c-select label="Readonly" icon="map-pin" wire:model="poison" :options="$this->poisons" readonly />
-            <c-select label="Native" icon="map-pin" wire:model="poison" :options="$this->poisons" class="appearance-none" />
+            <c-select label="Native" icon="map-pin" wire:model="poison" :options="$this->poisons"
+                class="appearance-none!" />
             <c-select label="Max. height" icon="map-pin" wire:model="poison" :options="$this->poisons"
                 class="[&::picker(select)]:max-h-26" />
         @endverbatim
@@ -157,7 +155,7 @@
 
     {{-- Slots --}}
     <x-heading title="Slots" />
-    <x-code language="blade" render-class="p-4 grid gap-4">
+    <x-code language="blade" render-class="p-4 grid gap-4 overflow-x-hidden">
         @verbatim
             {{-- Select as start --}}
             <c-select label="Phone number" :options="$this->poisons">

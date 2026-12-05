@@ -1,9 +1,8 @@
 <div class="doc">
     <x-heading title="Form" level="h1">
         <c-slot:end>
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/form/form.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/form/form.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -11,9 +10,9 @@
 
     <c-alert icon="badge-info" class="alert-info">
         For more information about validation options checkout the validation section in the
-        <a href="/components/input#validation" wire:navigate class="link">Input</a>
+        <c-link link="/components/input#validation" label="Input" />
         component. If you want to collect multiple validation errors and show them together you can use the
-        <a href="/components/validation-group" wire:navigate class="link">ValidationGroup</a>
+        <c-link link="/components/validation-group" label="ValidationGroup" />
         component.
     </c-alert>
 

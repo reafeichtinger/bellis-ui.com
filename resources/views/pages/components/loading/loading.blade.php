@@ -2,14 +2,10 @@
     <x-heading title="Loading" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/loading/" class="btn-ghost btn-circle"
-                tooltip="View daisyUI docs" external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/loading/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/loading/loading.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/loading/loading.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -17,7 +13,7 @@
 
     <c-alert icon="badge-info" class="alert-info">
         If you need a progress state instead check out the
-        <a href="/components/progress" wire:navigate class="link">Progress</a>
+        <c-link link="/components/progress" label="Progress" />
         component.
     </c-alert>
 

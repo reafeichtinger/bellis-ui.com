@@ -2,22 +2,19 @@
     <x-heading title="Collapse" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/collapse/" class="btn-ghost btn-circle"
-                tooltip="View daisyUI docs" external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/collapse/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/collapse/collapse.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/collapse/collapse.blade.php" />
         </c-slot:end>
     </x-heading>
 
     <x-component-api :class-name="Bellis\View\Components\Bellis\Collapse::class" />
 
     <c-alert icon="badge-info" class="alert-info">
-        You can wrap multiple collapse components by using the <a href="/components/accordion" wire:navigate
-            class="link">Accordion</a> component.
+        You can wrap multiple collapse components by using the
+        <c-link link="/components/accordion" label="Accordion" />
+        component.
     </c-alert>
 
     {{-- Content --}}

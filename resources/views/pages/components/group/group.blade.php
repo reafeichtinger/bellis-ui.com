@@ -2,14 +2,10 @@
     <x-heading title="Group" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/join/#join-radio-inputs-with-btn-style"
-                class="btn-ghost btn-circle" tooltip="View daisyUI docs" external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/join/#join-radio-inputs-with-btn-style" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/group/group.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/group/group.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -17,7 +13,7 @@
 
     <c-alert icon="badge-info" class="alert-info">
         If you need a classic radio input, checkout the
-        <a href="/components/radio" wire:navigate class="link">Radio</a>
+        <c-link link="/components/radio" label="Radio" />
         component.
     </c-alert>
 

@@ -39,7 +39,7 @@ class ScrollToTop extends Component
                         });
                     },
                 }" 
-                x-on:click="scrollToTop" />
+                x-on:click="scrollToTop" x-ripple />
         BLADE;
     }
 }

@@ -2,14 +2,10 @@
     <x-heading title="Breadcrumbs" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/breadcrumbs/" class="btn-ghost btn-circle"
-                tooltip="View daisyUI docs" external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/breadcrumbs/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/breadcrumbs/breadcrumbs.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/breadcrumbs/breadcrumbs.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -103,17 +99,17 @@
                     [
                         'label' => 'Home',
                         'icon' => 'home',
-                        'tooltip-left' => 'Tooltips are supported!',
+                        'tooltip' => 'Tooltips are supported!',
                     ], [
                         'label' => 'Documents',
                         'link' => '/components/breadcrumbs',
-                        'tooltip' => 'Default position is top!',
+                        'tooltip-right' => 'Default position is top!',
                     ], [
                         'label' => 'Edit document',
-                        'tooltip-bottom' => 'Positions are changable!',
+                        'tooltip-left' => 'Positions are changable!',
                     ], [
                         'label' => '# 42',
-                        'tooltip-right' => 'And one from the right',
+                        'tooltip-bottom' => 'And one from the right',
                     ],
                 ];
             @endphp

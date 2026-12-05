@@ -2,14 +2,10 @@
     <x-heading title="Statistic" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/stat/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/stat/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/stat/stat.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/stat/stat.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -28,13 +24,15 @@
             <c-stat icon="mail" icon-class="text-accent" title="Emails" value="42" tooltip="Tooltip on top" />
 
             <c-stat icon="trending-down" icon-class="text-error" title="Sales" value="22.124" subtitle="This month"
-                class="text-warning" tooltip-right="Tooltip on right" />
+                class="text-warning before:hidden after:hidden lg:before:block lg:after:block"
+                tooltip-right="Tooltip on right" />
 
             <c-stat icon="trending-up" title="Sales" value="22.124" subtitle="This month" class="text-success"
                 tooltip-bottom="Tooltip on bottom" />
 
             <c-stat icon="trending-up-down" icon-class="h-6 w-6 text-info" title="Lost" value="34"
-                subtitle="This month" tooltip-left="Tooltip on left" />
+                subtitle="This month" tooltip-left="Tooltip on left"
+                class="before:hidden after:hidden lg:before:block lg:after:block" />
         @endverbatim
     </x-code>
 </div>

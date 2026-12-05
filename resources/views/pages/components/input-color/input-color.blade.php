@@ -2,9 +2,8 @@
     <x-heading title="Input color" level="h1">
         <c-slot:end>
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/input-color/input-color.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/input-color/input-color.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -12,7 +11,7 @@
 
     <c-alert icon="badge-info" class="alert-info">
         For more information about available options check the
-        <a href="/components/input" wire:navigate class="link">Input</a>
+        <c-link link="/components/input" label="Input" />
         component.
     </c-alert>
 

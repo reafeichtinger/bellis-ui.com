@@ -1,10 +1,9 @@
-<div class="flex flex-col space-y-6">
+<div class="doc">
     <x-heading title="Ripple effect" level="h1">
         <c-slot:end>
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/docs/ripple/ripple.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/docs/ripple/ripple.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -20,17 +19,19 @@
     <c-h2 title="alpinejs-ripple">
         <c-slot:end>
             {{-- GitHub --}}
-            <c-button icon="github" link="https://github.com/reafeichtinger/alpinejs-ripple"
-                class="btn-ghost btn-circle" tooltip="GitHub repository" external />
+            <x-improve-this-page-link link="https://github.com/reafeichtinger/alpinejs-ripple"
+                tooltip="GitHub repository" />
         </c-slot:end>
     </c-h2>
 
-    <div class="flex flex-row gap-2">
-        <img src="https://img.shields.io/npm/v/alpinejs-ripple" alt="Package version" />
-        <img src="https://img.shields.io/npm/dy/alpinejs-ripple" alt="NPM Downloads" />
-        <img src="https://img.shields.io/github/license/reafeichtinger/alpinejs-ripple" alt="Package License" />
-        <img src="https://img.shields.io/bundlejs/size/alpinejs-ripple" alt="NPM package minimized gzipped size" />
-    </div>
+    <c-link link="https://www.npmjs.com/package/alpinejs-ripple" external class="flex! flex-wrap gap-2 w-fit">
+        <img loading="lazy" src="https://img.shields.io/npm/v/alpinejs-ripple" alt="Package version" />
+        <img loading="lazy" src="https://img.shields.io/npm/dy/alpinejs-ripple" alt="NPM Downloads" />
+        <img loading="lazy" src="https://img.shields.io/github/license/reafeichtinger/alpinejs-ripple"
+            alt="Package License" />
+        <img loading="lazy" src="https://img.shields.io/bundlejs/size/alpinejs-ripple"
+            alt="NPM package minimized gzipped size" />
+    </c-link>
 
     <p>
         A simple yet powerful alpinejs directive to add ripple effects to any element using the `::before` or
@@ -81,10 +82,8 @@
     <p class="text-sm text-base-content/65">
         Then load the Alpine plugin in your main javascript file. Make sure are manually bundling Livewire and Alpine as
         described
-        <a href="https://livewire.laravel.com/docs/4.x/installation#manually-bundling-livewire-and-alpine"
-            target="_blank" class="link hover:text-base-content">
-            in the docs
-        </a>.
+        <c-link link="https://livewire.laravel.com/docs/4.x/installation#manually-bundling-livewire-and-alpine"
+            label="in the docs" external class="-me-0.5" />.
     </p>
 
     <x-code-only language="js">

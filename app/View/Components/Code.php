@@ -42,14 +42,14 @@ class Code extends Component
                 <c-mockup-browser toolbar-class="border-b-(length:--border) border-b-base-content/15 mt-0">
                     <c-slot name="url" class="flex-1 flex items-center justify-end">
                         <div class="tabs tabs-lift tabs-sm -me-3 mt-1 -mb-(--border)">
-                            <a role="tab" x-on:click="setTab('preview')" class="tab" x-bind:class="selected == 'preview' && 'tab-active'">
+                            <button role="tab" x-on:click="setTab('preview')" class="tab" x-bind:class="selected == 'preview' && 'tab-active'">
                                 <c-icon name="app-window-mac" class="h-4 w-4 me-1" />
                                 Preview
-                            </a>
-                            <a role="tab" x-on:click="setTab('code')" class="tab" x-bind:class="selected == 'code' && 'tab-active text-white [--tab-bg:var(--color-zinc-900)]'">
+                            </button>
+                            <button role="tab" x-on:click="setTab('code')" class="tab" x-bind:class="selected == 'code' && 'tab-active text-white [--tab-bg:var(--color-zinc-900)]'">
                                 <c-icon name="code-xml" class="h-4 w-4 me-1" />
                                 HTML
-                            </a>
+                            </button>
                         </div>
                     </c-slot>
                     {{-- Preview --}}
@@ -57,7 +57,7 @@ class Code extends Component
                     {{-- Code --}}
                     <div x-cloak x-show="selected === 'code'" {{ $attributes->merge(['class' => 'relative -mx-3 -mb-5 -mt-8']) }}>
                         <c-button class="absolute top-0 right-0 xl:-right-11 btn-ghost bg-zinc-900 hover:border-neutral btn-square" 
-                            icon="clipboard" icon-class="text-zinc-50/50" tooltip-right="Copy"
+                            icon="clipboard" icon-class="text-zinc-50/50" tooltip="Copy"
                             x-data="code($el)" x-on:click="copy($el.nextElementSibling)" />
                         <x-markdown :theme="$theme ?? 'aurora-x'">
                             @php echo "```$language" . PHP_EOL . $content . PHP_EOL . '```'; @endphp

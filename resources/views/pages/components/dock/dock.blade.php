@@ -2,14 +2,10 @@
     <x-heading title="Dock / Bottom Navigation Bar" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/dock/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/dock/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/dock/dock.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/dock/dock.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -188,10 +184,7 @@
     <x-heading title="Badges" subtitle="Alignment is done via daisyUIs indicator classes.">
         <x-slot:end class="items-end">
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/indicator/" class="btn-ghost btn-circle"
-                tooltip="View daisyUI docs" external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/indicator/" />
         </x-slot:end>
     </x-heading>
     <x-code language="blade"

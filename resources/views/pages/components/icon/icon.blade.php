@@ -2,9 +2,8 @@
     <x-heading title="Icon" level="h1">
         <c-slot:end>
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/icon/icon.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/icon/icon.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -24,14 +23,15 @@
     <x-heading title="Icon sets" />
     <c-alert icon="badge-info" class="alert-info">
         The default iconset is
-        <a href="https://lucide.dev/icons/" target="_blank" class="link">Lucide</a>.
-        You can change the default iconset by checking the "Icons" section in the <a href="/docs/config#Icons"
-            wire:navigate class="link">Config</a> docs.
+        <c-link link="https://lucide.dev/icons/" label="Lucide" external />.
+        You can change the default iconset by checking the "Icons" section in the
+        <c-link link="/docs/config#Icons" label="Config" />
+        docs.
     </c-alert>
     <p>
         Lucide icons work out of the box.
         You can install any additional iconsets from the
-        <a href="https://blade-ui-kit.com/blade-icons" target="_blank" class="link">BladeUI-Kit</a>
+        <c-link link="https://blade-ui-kit.com/blade-icons" label="BladeUI-Kit" external />
         and easily use them via the respective prefix.
     </p>
     <x-code-only language="shellscript">

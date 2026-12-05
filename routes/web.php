@@ -26,6 +26,7 @@ Route::group(['prefix' => 'components'], function () {
     // Actions
     Route::livewire('/button', 'pages::components.button');
     Route::livewire('/dropdown', 'pages::components.dropdown');
+    Route::livewire('/link', 'pages::components.link');
     Route::livewire('/modal', 'pages::components.modal');
     Route::livewire('/fab', 'pages::components.fab');
     Route::livewire('/swap', 'pages::components.swap');
@@ -51,7 +52,6 @@ Route::group(['prefix' => 'components'], function () {
     Route::livewire('/choices', 'pages::components.choices');
     Route::livewire('/form', 'pages::components.form');
     Route::livewire('/group', 'pages::components.group');
-    Route::livewire('/image-library', 'pages::components.image-library');
     Route::livewire('/input-color', 'pages::components.input-color');
     Route::livewire('/input-date', 'pages::components.input-date');
     Route::livewire('/input-datetime', 'pages::components.input-datetime');
@@ -94,16 +94,7 @@ Route::group(['prefix' => 'components'], function () {
     Route::livewire('/toc', 'pages::components.toc');
 
     // Third party
-    Route::livewire('/calendar', 'pages::components.calendar');
-    Route::livewire('/chart', 'pages::components.chart');
-    Route::livewire('/code', 'pages::components.code');
-    Route::livewire('/date-picker', 'pages::components.date-picker');
-    Route::livewire('/diff', 'pages::components.diff');
-    Route::livewire('/image-gallery', 'pages::components.image-gallery');
-    Route::livewire('/markdown-editor', 'pages::components.markdown-editor');
-    Route::livewire('/rich-text-editor', 'pages::components.rich-text-editor');
-    Route::livewire('/signature', 'pages::components.signature');
-    Route::livewire('/spotlight', 'pages::components.spotlight');
+    Route::livewire('/signature-pad', 'pages::components.signature-pad');
 });
 #endregion /components
 #endregion /docs

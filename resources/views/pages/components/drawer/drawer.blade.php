@@ -2,23 +2,18 @@
     <x-heading title="Drawer" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/modal/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/modal/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/drawer/drawer.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/drawer/drawer.blade.php" />
         </c-slot:end>
     </x-heading>
 
     <c-alert icon="badge-info" class="alert-info">
         There is no dedicated Drawer component. Instead you can use the
-        <a href="/components/modal" wire:navigate class="link">Modal</a>
-        components to achieve drawer style layouts
+        <c-link link="/components/modal" label="Modal" />
+        component to achieve drawer style layouts.
     </c-alert>
-
 
     {{-- Using modal --}}
     <x-heading title="Using modal" />

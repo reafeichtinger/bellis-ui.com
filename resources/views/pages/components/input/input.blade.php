@@ -2,14 +2,10 @@
     <x-heading title="Input" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/input/" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/input/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/input/input.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/input/input.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -19,8 +15,7 @@
     <x-heading title="Overview" />
     <x-code language="blade" render-class="p-4 grid lg:grid-cols-2 gap-4">
         @verbatim
-            <c-input label="Name" wire:model="value" placeholder="Your name" icon="user"
-                description="Your full name" />
+            <c-input label="Name" wire:model="value" placeholder="Your name" icon="user" description="Your full name" />
 
             <c-input label="Right icon" wire:model="value" icon-end="map-pin" />
 
@@ -152,7 +147,7 @@
 
     {{-- Slots --}}
     <x-heading title="Slots" />
-    <x-code language="blade" render-class="p-4 grid gap-4">
+    <x-code language="blade" render-class="p-4 grid gap-4 overflow-x-hidden">
         @verbatim
             {{-- Select as start --}}
             <c-input label="Phone number">
@@ -163,7 +158,7 @@
                             ['id' => '43', 'name' => '+43'],
                             ['id' => '49', 'name' => '+49'],
                         ]"
-                        class="join-item bg-base-200 me-6 pe-1" />
+                        class="join-item bg-base-200 me-6 pe-1 border-0" container-class="flex-0" />
                 </c-slot:start>
             </c-input>
 

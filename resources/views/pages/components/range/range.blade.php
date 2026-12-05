@@ -2,14 +2,10 @@
     <x-heading title="Range" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/radio" class="btn-ghost btn-circle" tooltip="View daisyUI docs"
-                external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/radio" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/range/range.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/range/range.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -17,7 +13,7 @@
 
     <c-alert icon="badge-info" class="alert-info">
         If you want a tab style radio select, checkout the
-        <a href="/components/group" wire:navigate class="link">Group</a>
+        <c-link link="/components/group" label="Group" />
         component.
     </c-alert>
 
@@ -28,7 +24,7 @@
             <c-range wire:model.live.debounce="value" label="Select a level" description="Greater than 10."
                 validation-reserved />
 
-            <c-hr />
+            <c-hr class="my-2" />
             <c-badge label="Selected: {{ $this->value }}" class="badge-neutral" />
         @endverbatim
     </x-code>
@@ -40,7 +36,7 @@
             <c-range wire:model.live.debounce="value2" min="20" max="80" step="10" label="Select a level"
                 hint="Greater than 30." class="range-primary range-xs" validation-reserved />
 
-            <c-hr />
+            <c-hr class="my-2" />
             <c-badge label="Selected: {{ $this->value2 }}" class="badge-primary" />
         @endverbatim
     </x-code>

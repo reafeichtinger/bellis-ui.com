@@ -1,10 +1,9 @@
-<div class="flex flex-col space-y-6">
+<div class="doc">
     <x-heading title="Installation" level="h1">
         <c-slot:end>
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/docs/install/install.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/docs/install/install.blade.php" />
         </c-slot:end>
     </x-heading>
 
@@ -31,15 +30,15 @@
     </p>
 
     <div class="flex flex-wrap gap-5 justify-evenly items-center mt-5 mb-10">
-        <a href="https://laravel.com/framework/docs/installation" class="tooltip" data-tip="Laravel">
+        <c-link link="https://laravel.com/php/docs/installation" class="tooltip" data-tip="Laravel" external>
             <img src="/svg/laravel.svg" class="object-contain w-10 h-10 sm:w-14 sm:h-14" />
-        </a>
-        <a href="https://livewire.laravel.com/docs/4.x/installation" class="tooltip" data-tip="Livewire">
+        </c-link>
+        <c-link link="https://livewire.laravel.com/docs/4.x/installation/" class="tooltip" data-tip="Livewire" external>
             <img src="/svg/livewire.svg" class="object-contain w-10 h-10 sm:w-14 sm:h-14" />
-        </a>
-        <a href="https://daisyui.com/docs/install/" class="tooltip" data-tip="DaisyUI">
+        </c-link>
+        <c-link link="https://daisyui.com/docs/install/laravel/" class="tooltip" data-tip="DaisyUI" external>
             <img src="/svg/daisyui.svg" class="object-contain w-10 h-10 sm:w-14 sm:h-14" />
-        </a>
+        </c-link>
     </div>
 
     <p>

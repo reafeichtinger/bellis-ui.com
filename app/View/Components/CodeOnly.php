@@ -32,13 +32,13 @@ class CodeOnly extends Component
     public function render(): View|Closure|string
     {
         return <<<'BLADE'
-            @php $content = $prepareSlot($slot); @endphp
+            @php $content = "```$language" . PHP_EOL . $prepareSlot($slot) . PHP_EOL . '```'; @endphp
             <div {{ $attributes->merge(['class' => 'relative bellis-code-only']) }}>
                 <c-button class="absolute top-0 right-0 xl:-right-11 btn-ghost bg-zinc-900 hover:border-neutral btn-square" 
-                    icon="clipboard" icon-class="text-zinc-50/50" tooltip-right="Copy"
+                    icon="clipboard" icon-class="text-zinc-50/50" tooltip="Copy"
                     x-data="code($el)" x-on:click="copy($el.nextElementSibling)" />
                 <x-markdown :theme="$theme ?? 'aurora-x'">
-                    @php echo "```$language" . PHP_EOL . $prepareSlot($slot) . PHP_EOL . '```'; @endphp
+                    {!! $content !!}
                 </x-markdown>
             </div>
 
@@ -48,7 +48,7 @@ class CodeOnly extends Component
                         font-size: var(--text-sm);
                         line-height: var(--tw-leading, var(--text-sm--line-height));
                         overflow-x: auto;
-                        border-radius:var(--radius-field);
+                        border-radius: var(--radius-field);
                         padding: 0.5rem;
                         padding-inline-end: 2.5rem;
                         margin: 0;

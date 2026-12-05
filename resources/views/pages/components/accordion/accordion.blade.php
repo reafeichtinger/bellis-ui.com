@@ -2,22 +2,19 @@
     <x-heading title="Accordion" level="h1">
         <c-slot:end>
             {{-- daisyUI --}}
-            <c-button link="https://daisyui.com/components/accordion/" class="btn-ghost btn-circle"
-                tooltip="View daisyUI docs" external>
-                <img src="/svg/daisyui.svg" class="object-contain w-6 h-6" />
-            </c-button>
+            <x-daisy-ui-link link="https://daisyui.com/components/accordion/" />
             {{-- GitHub --}}
-            <c-button icon="github"
-                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/accordion/accordion.blade.php"
-                class="btn-ghost btn-circle" tooltip="Help us improve this page" external />
+            <x-improve-this-page-link
+                link="https://github.com/reafeichtinger/bellis-ui.com/tree/main/resources/views/pages/components/accordion/accordion.blade.php" />
         </c-slot:end>
     </x-heading>
 
     <x-component-api :class-name="Bellis\View\Components\Bellis\Accordion::class" />
 
     <c-alert icon="badge-info" class="alert-info">
-        This component basically just groups the <a href="/components/collapse" wire:navigate
-            class="link">Collapse</a> component, preventing more than one collapse from being open at the same time.
+        This component basically just groups the
+        <c-link link="/components/collapse" label="Collapse" />
+        component, preventing more than one collapse from being open at the same time.
     </c-alert>
 
     {{-- Default --}}

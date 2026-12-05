@@ -8,6 +8,7 @@
                 'items' => [
                     ['label' => 'Button', 'link' => '/components/button'],
                     ['label' => 'Dropdown', 'link' => '/components/dropdown'],
+                    ['label' => 'Link', 'link' => '/components/link'],
                     ['label' => 'Modal', 'link' => '/components/modal'],
                     ['label' => 'FAB / Speed Dial', 'link' => '/components/fab'],
                     ['label' => 'Swap', 'link' => '/components/swap'],
@@ -41,7 +42,6 @@
                     ['label' => 'Choices', 'link' => '/components/choices', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
                     ['label' => 'Form', 'link' => '/components/form'],
                     ['label' => 'Group', 'link' => '/components/group'],
-                    ['label' => 'Image library', 'link' => '/components/image-library', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
                     ['label' => 'Input color', 'link' => '/components/input-color'],
                     ['label' => 'Input date', 'link' => '/components/input-date'],
                     ['label' => 'Input datetime', 'link' => '/components/input-datetime'],
@@ -84,7 +84,7 @@
                     ['label' => 'Drawer', 'link' => '/components/drawer'],
                     ['label' => 'Dock / Bottom Navigation', 'link' => '/components/dock'],
                     ['label' => 'Header', 'link' => '/components/header'],
-                    ['label' => 'Layouts', 'link' => '/components/layout', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
+                    ['label' => 'Layouts', 'link' => '/components/layout'],
                     ['label' => 'Menu', 'link' => '/components/menu'],
                     ['label' => 'Resizable', 'link' => '/components/resizable'],
                     ['label' => 'Sidebar', 'link' => '/components/sidebar', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
@@ -96,30 +96,41 @@
                 'title' => 'Third-party',
                 'icon' => 'puzzle',
                 'items' => [
-                    ['label' => 'Calendar', 'link' => '/components/calendar', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Chart', 'link' => '/components/chart', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Code', 'link' => '/components/code', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Date Picker', 'link' => '/components/date-picker', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Diff', 'link' => '/components/diff', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Image Gallery', 'link' => '/components/image-gallery', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Markdown Editor', 'link' => '/components/markdown-editor', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Rich Text Editor', 'link' => '/components/rich-text-editor', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Signature', 'link' => '/components/signature', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
-                    ['label' => 'Spotlight', 'link' => '/components/spotlight', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
+                    ['label' => 'Signature pad', 'link' => '/components/signature-pad'],
                 ],
-            ],
+            ]
         ];
     @endphp
     {{-- blade-formatter-enable --}}
 
-    {{-- Desktop menu --}}
-    <x-menu.desktop title="Components" :menu="$menu">
-        {{ $slot }}
-    </x-menu.desktop>
+    <c-layout class="max-w-screen">
+        <c-slot:top>
+            {{-- Alert --}}
+            <c-alert icon="megaphone" class="alert-error alert-soft rounded-none" wire:transition.navigate="alert"
+                title="This project is currently in alpha. Expect regular breaking changes until v1.0.0 is released." />
+        </c-slot:top>
 
-    {{-- Mobile menu --}}
-    <x-menu.mobile title="Components" :menu="$menu" />
+        <c-slot:navbar class="sticky top-0 z-10"><x-navbar /></c-slot:navbar>
 
-    {{-- Dock --}}
-    <x-dock />
+        <c-slot:sidebar><x-sidebar title="Components" :menu="$menu" /></c-slot:sidebar>
+
+        <div id="main-content" wire:transition.navigate="content" class="flex-1 px-3 py-8 lg:p-12">
+            <div class="block lg:hidden pb-6">
+                <c-menu-title icon="table-of-contents" title="On this page"
+                    class="text-base-content/50 uppercase font-normal text-xs -ms-4"
+                    icon-class="transition-transform group-hover:-rotate-10 scale-95 group-hover:scale-105" />
+                <c-toc class="text-sm border-s border-base-content/25" ignore="[id^='toc-example']"
+                    :headings="['h1', 'h2', 'h3', 'h4']" />
+            </div>
+            {{ $slot }}
+        </div>
+
+        <c-slot:sidebar-end class="hidden lg:block"><x-toc /></c-slot:sidebar-end>
+
+        <c-slot:footer><x-footer /></c-slot:footer>
+
+        {{-- Dock --}}
+        <x-dock />
+    </c-layout>
+
 </x-layouts.base>
