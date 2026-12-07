@@ -107,7 +107,7 @@
             {{-- NOTE: Changing background, default text, rounded corners, border and active-class --}}
             <c-dock
                 class="relative z-9! bg-base-300 text-base-content rounded-t-box border-t-(length:--border) border-primary"
-                active-class="after:bg-accent">
+                active-class="after:bg-accent after:w-3 after:h-px after:rounded-none">
                 {{-- NOTE: Changing text color --}}
                 <c-dock-item icon="home" label="Home" class="text-info/75" />
 
@@ -202,6 +202,32 @@
                 {{-- NOTE: Placement via `indicator-center indicator-middle mt-4` --}}
                 <c-dock-item icon="settings" label="​" badge="🔥"
                     badge-class="badge-sm badge-error badge-soft indicator-center indicator-middle mt-4" />
+            </c-dock>
+        @endverbatim
+    </x-code>
+
+    {{-- Floating style with full width --}}
+    <x-heading title="Floating style with full width" />
+    <x-code language="blade"
+        render-class="relative mx-auto bg-base-200 min-h-56 max-w-xs flex items-end rounded-t-box ring-(length:--border) ring-neutral">
+        @verbatim
+            <c-dock class="relative z-9! bottom-2 mx-2 rounded-box shadow-md">
+                <c-dock-item icon="home" label="Home" class="min-w-16" />
+                <c-dock-item icon="inbox" label="Inbox" class="min-w-16" active />
+                <c-dock-item icon="settings" label="Settings" class="min-w-16" link="/components/dock" />
+            </c-dock>
+        @endverbatim
+    </x-code>
+
+    {{-- Floating style icon only with min width --}}
+    <x-heading title="Floating style icon only with min width" />
+    <x-code language="blade"
+        render-class="relative mx-auto bg-base-200 min-h-56 max-w-xs flex items-end rounded-t-box ring-(length:--border) ring-neutral">
+        @verbatim
+            <c-dock class="relative z-9! bottom-2 mx-auto rounded-full w-fit dock-xs shadow-md">
+                <c-dock-item icon="home" class="min-w-16" />
+                <c-dock-item icon="inbox" class="min-w-16" active />
+                <c-dock-item icon="settings" class="min-w-16" link="/components/dock" />
             </c-dock>
         @endverbatim
     </x-code>
