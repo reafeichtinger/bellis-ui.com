@@ -37,6 +37,12 @@
         @endverbatim
     </x-code-only>
 
+    <p class="text-sm text-base-content/65">
+        Don't forget to load the javascript in your
+        <code class="text-xs">app.js</code>
+        file!
+    </p>
+
     {{-- Usage --}}
     <x-heading title="Usage"
         subtitle="It just extracts the signature as a base64 string after the end of each stroke." />
@@ -233,4 +239,6 @@
     </p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/signature_pad@latest/dist/signature_pad.umd.min.js"></script>
+@pushonce('bellis')
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@latest/dist/signature_pad.umd.min.js"></script>
+@endpushonce

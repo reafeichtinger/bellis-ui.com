@@ -58,8 +58,8 @@
     <x-heading title="Never underline" />
     <x-code language="blade" render-class="flex flex-wrap gap-2">
         @verbatim
-            {{-- NOTE: `link-hover` --}}
-            <c-link label="Underline on hover" class="no-underline" />
+            {{-- NOTE: `no-underline` --}}
+            <c-link label="Never underline" class="no-underline" />
         @endverbatim
     </x-code>
 
