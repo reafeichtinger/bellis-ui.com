@@ -7,8 +7,9 @@
                 'icon' => 'sparkles',
                 'items' => [
                     ['label' => 'Installation', 'link' => '/docs/install'],
-                    ['label' => 'Themes', 'link' => '/docs/themes', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
                     ['label' => 'Config', 'link' => '/docs/config'],
+                    ['label' => 'Translations', 'link' => '/docs/translations', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
+                    ['label' => 'Themes', 'link' => '/docs/themes', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
                     ['label' => 'Contributing', 'link' => '/docs/contributing', 'badge' => 'wip', 'badgeClass' => 'badge-info badge-soft'],
                 ],
             ],

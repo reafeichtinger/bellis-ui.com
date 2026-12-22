@@ -11,8 +11,9 @@ Route::group(['prefix' => 'docs'], function () {
 
     // Get started
     Route::livewire('/install', 'pages::docs.install');
-    Route::livewire('/themes', 'pages::docs.themes');
     Route::livewire('/config', 'pages::docs.config');
+    Route::livewire('/translations', 'pages::docs.translations');
+    Route::livewire('/themes', 'pages::docs.themes');
     Route::livewire('/contributing', 'pages::docs.contributing');
 
     // Extras

@@ -119,6 +119,16 @@
         @endverbatim
     </x-code-only>
 
+    <x-heading level="h3" title="Shared"
+        subtitle="Some components use the same patterns so the config can be shared. You can find these configs under the path `bellis-ui.components.shared`. Currently there is only one shared key that is used by all `input` components, meaning all components that have a label with an info icon option." />
+
+    <x-code-only language="php">
+        @verbatim
+            // The icon to use for the info popover on various input components.
+            'info_icon' => 'circle-question-mark',
+        @endverbatim
+    </x-code-only>
+
     <x-heading level="h3" title="Button"
         subtitle="The config path for the button component is `bellis-ui.components.button`." />
 
